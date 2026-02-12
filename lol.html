@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Achumaaa ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  font-family: Arial;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+.quiz-box {
+  background: rgba(0,0,0,0.35);
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 500px;
+  margin: auto;
+  font-size: 20px;
+}
+
+button {
+  margin: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  background: #ff0033;
+  color: white;
+}
+
+button:hover {
+  background: gold;
+  color: black;
+}
+
+#kissCounter {
+  font-size: 20px;
+  margin-top: 10px;
+  color: yellow;
+}
+
+#result {
+  font-size: 28px;
+  margin-top: 20px;
+  display: none;
+  color: yellow;
+  font-weight: bold;
+}
+
+/* FLOATING ROSES */
+.rose {
+  position: fixed;
+  bottom: -50px;
+  font-size: 30px;
+  animation: rise 8s linear infinite;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-900px); opacity: 0; }
+}
+
+/* HUGGING BEARS */
+#bears {
+  position: fixed;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  font-size: 60px;
+  animation: hug 2s infinite;
+}
+
+@keyframes hug {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>MISHAL💖ASHLIN</h1>
+
+<div id="kissCounter">Kisses owed: 0 💋</div>
+<div class="quiz-box" id="quiz"></div>
+<div id="result"></div>
+
+<!-- HUGGING BEARS -->
+<div id="bears">🧸❤️🧸</div>
+
+<script>
+const questions = [
+  {
+    q: "1. When is my special day?",
+    options: ["Oct 5", "Sept 13", "Oct 9", "Nov 2"],
+    answer: 1
+  },
+  {
+    q: "2. What do I love most about you?",
+    options: ["Your smile", "Your voice", "Your personality", "Your silence"],
+    answer: 2
+  },
+  {
+    q: "3. What do I speak about most often?",
+    options: ["Achummaaa", "Babeeee", "Edaaaaaaa", "Hiiiiiii"],
+    answer: 2
+  },
+  {
+    q: "4. What I more likee?",
+    options: ["You", "Only you", "Complete youuu", "You complete me"],
+    answer: 3
+  },
+  {
+    q: "5. Will you be my Valentine? 💍",
+    options: ["YESSS 💖", "No 😒"],
+    answer: 0,
+    special: true
+  }
+];
+
+let current = 0;
+let kissCount = 0;
+
+const quizDiv = document.getElementById("quiz");
+const resultDiv = document.getElementById("result");
+const kissCounterDiv = document.getElementById("kissCounter");
+
+function showQuestion() {
+  const q = questions[current];
+  quizDiv.innerHTML = "<p>" + q.q + "</p>";
+
+  q.options.forEach((option, index) => {
+    const btn = document.createElement("button");
+    btn.innerText = option;
+
+    // Make YES huge and NO tiny
+    if (q.special) {
+      if (index === 0) {
+        btn.style.fontSize = "28px";
+        btn.style.padding = "20px 40px";
+        btn.style.background = "gold";
+        btn.style.color = "black";
+      } else {
+        btn.style.fontSize = "12px";
+        btn.style.padding = "5px 10px";
+      }
+    }
+
+    btn.onclick = () => checkAnswer(index);
+    quizDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(index) {
+  if (index === questions[current].answer) {
+    current++;
+    if (current < questions.length) {
+      showQuestion();
+    } else {
+      showResult();
+    }
+  } 
+  else {
+    kissCount++;
+    kissCounterDiv.innerHTML = "Kisses owed: " + kissCount + " 💋";
+    alert("You owe me a kiss 😘");
+  }
+}
+
+function showResult() {
+  quizDiv.style.display = "none";
+  resultDiv.style.display = "block";
+
+  resultDiv.innerHTML = `
+    💖 YOU SAID YESSS OHH BABEYYY I LOVE YOU MOREEEE 💖<br><br>
+    Happy Valentine Achumaaa 😘 Ummahh 💋<br><br>
+    You are my forever Valentine ❤️<br><br>
+    You complete meeeeee 💞
+    You owe me <b>${kissCount}</b> kisses 😏💞
+  `;
+}
+
+/* FLOATING ROSES */
+setInterval(() => {
+  const rose = document.createElement("div");
+  rose.className = "rose";
+  rose.innerHTML = "🌹";
+  rose.style.left = Math.random() * 100 + "vw";
+  rose.style.animationDuration = (Math.random() * 4 + 6) + "s";
+  document.body.appendChild(rose);
+  setTimeout(() => rose.remove(), 9000);
+}, 400);
+
+showQuestion();
+</script>
+
+</body>
+</html>
